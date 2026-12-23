@@ -1,0 +1,27 @@
+RewriteEngine On
+RewriteBase /
+
+# Compression Gzip (accélère fortement Angular et les réponses JSON API)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache navigateur pour les assets statiques
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+
+# Rediriger /api/* vers le routeur PHP
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Servir les fichiers statiques Angular existants
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback SPA Angular vers index.html
+RewriteRule ^ index.html [L]

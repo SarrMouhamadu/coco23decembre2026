@@ -1,0 +1,12 @@
+# Secrets & production config
+backend-php/config.php
+
+# Runtime logs & schema marker
+backend-php/logs/
+
+# Real database dump containing personal data
+coco_mariadb.sql
+
+# OS files
+.DS_Store
+**/.DS_Store
